@@ -1,0 +1,423 @@
+file:///tmp/guest-udffhz/Downloads/agrinho_retro_rob_tica_90s.htmlfile:///tmp/guest-udffhz/Downloads/agrinho_retro_rob_tica_90s.html<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agrinho & Robótica 90s - Protótipo Sustentável</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts para estilo Retro e Gamer -->
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    
+    <style>
+        .font-retro-title {
+            font-family: 'Press Start 2P', monospace;
+        }
+        .font-retro-screen {
+            font-family: 'VT323', monospace;
+        }
+        .font-tech {
+            font-family: 'Share Tech Mono', monospace;
+        }
+        /* Efeito de scanline típico de monitores CRT dos anos 90 */
+        .crt-screen {
+            position: relative;
+            overflow: hidden;
+            background-color: #0b1a0e;
+            border: 4px solid #4a3319; /* Cor de madeira/terra para o chassis */
+            box-shadow: inset 0 0 20px rgba(0, 255, 0, 0.15), 0 10px 20px rgba(0,0,0,0.5);
+        }
+        .crt-screen::before {
+            content: " ";
+            display: block;
+            position: absolute;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            z-index: 10;
+            background-size: 100% 4px, 3px 100%;
+            pointer-events: none;
+        }
+        /* Estética Agro Anos 90 */
+        .agro-green-dark { background-color: #1b4332; }
+        .agro-green-light { background-color: #40916c; }
+        .agro-gold { background-color: #d4a373; }
+        .agro-earth { background-color: #6f4e37; }
+        
+        /* Animações retro */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .float-anim {
+            animation: float 4s ease-in-out infinite;
+        }
+        
+        @keyframes scan {
+            0% { top: 0%; }
+            100% { top: 100%; }
+        }
+        .scanbar {
+            position: absolute;
+            height: 5px;
+            background: rgba(0, 255, 100, 0.1);
+            width: 100%;
+            z-index: 11;
+            animation: scan 8s linear infinite;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-[#1f241d] text-gray-100 min-h-screen flex flex-col font-tech selection:bg-green-500 selection:text-black">
+
+    <!-- Cabeçalho Retro -->
+    <header class="border-b-4 border-[#3e2723] bg-[#2e4c2d] p-4 shadow-lg">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <!-- Ícone do Chapéu do Agrinho em SVG retro -->
+                <svg class="w-12 h-12" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Base do chapéu de palha -->
+                    <rect x="8" y="36" width="48" height="8" fill="#d4a373" />
+                    <rect x="16" y="24" width="32" height="12" fill="#e9c46a" />
+                    <rect x="16" y="32" width="32" height="4" fill="#e76f51" /> <!-- Faixa vermelha -->
+                    <!-- Detalhes do pixel art -->
+                    <rect x="24" y="20" width="16" height="4" fill="#e9c46a" />
+                </svg>
+                <div>
+                    <h1 class="font-retro-title text-yellow-400 text-xs md:text-lg tracking-wider">AGRINHO RETRO-BOT</h1>
+                    <p class="text-[#a3b18a] text-xs uppercase tracking-widest mt-1">Sustentabilidade & Robótica dos Anos 90</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 bg-[#1b321a] px-3 py-1.5 rounded border border-[#556b2f]">
+                <span class="w-3 h-3 rounded-full bg-red-500 animate-pulse"></span>
+                <span class="font-retro-screen text-[#80ed99] text-lg">PROTÓTIPO: ATIVO_90S</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="flex-grow max-w-6xl w-full mx-auto p-4 grid grid-cols-1 lg:grid-cols-12 gap-6 my-4">
+        
+        <!-- Painel Lateral Esquerdo: Informações do Protótipo -->
+        <section class="lg:col-span-4 space-y-6 flex flex-col">
+            <!-- Bloco 1: O Conceito -->
+            <div class="bg-[#2a3c24] p-5 rounded-lg border-2 border-[#52796f] shadow-md flex-grow">
+                <div class="flex items-center gap-2 mb-3 border-b-2 border-[#52796f] pb-2">
+                    <span class="text-xl">🌱</span>
+                    <h2 class="text-lg font-bold text-yellow-300 uppercase tracking-wide">O Desafio Agrinho 90s</h2>
+                </div>
+                <p class="text-sm text-gray-200 leading-relaxed">
+                    Bem-vindo ao laboratório de ideias do Agrinho! O nosso objetivo é provar que a <strong>robótica</strong> não precisa de componentes caros e novos. É perfeitamente possível aliar o desenvolvimento tecnológico à <strong>sustentabilidade</strong>.
+                </p>
+                <div class="mt-4 p-3 bg-[#1e2a1a] rounded border border-[#354f52] text-xs text-gray-300">
+                    <span class="text-yellow-400 font-bold block mb-1">♻️ Pilar Ecológico:</span>
+                    Reutilização de sucatas eletrónicas dos anos 90 (como drives de disquete, carcaças de plástico de PCs antigos e engrenagens de impressoras velhas) para criar soluções de monitorização de solo.
+                </div>
+            </div>
+
+            <!-- Bloco 2: Especificações da Sucata Reutilizada -->
+            <div class="bg-[#2a3c24] p-5 rounded-lg border-2 border-[#52796f] shadow-md">
+                <div class="flex items-center gap-2 mb-3 border-b-2 border-[#52796f] pb-2">
+                    <span class="text-xl">🛠️</span>
+                    <h2 class="text-lg font-bold text-yellow-300 uppercase tracking-wide">Lista de Sucata (Anos 90)</h2>
+                </div>
+                <ul class="text-xs space-y-2 text-gray-200">
+                    <li class="flex justify-between items-center bg-[#1e2a1a] p-2 rounded">
+                        <span>💾 1. Motor de Drive de Disquete:</span>
+                        <span class="text-emerald-400 font-mono">Movimento de precisão</span>
+                    </li>
+                    <li class="flex justify-between items-center bg-[#1e2a1a] p-2 rounded">
+                        <span>📺 2. Carcaça de Monitor CRT:</span>
+                        <span class="text-emerald-400 font-mono">Proteção à prova de chuva</span>
+                    </li>
+                    <li class="flex justify-between items-center bg-[#1e2a1a] p-2 rounded">
+                        <span>🕹️ 3. Cabo de Joystick de 9 Pinos:</span>
+                        <span class="text-emerald-400 font-mono">Conector de Sensores</span>
+                    </li>
+                    <li class="flex justify-between items-center bg-[#1e2a1a] p-2 rounded">
+                        <span>📦 4. Caixa de Cassetes VHS:</span>
+                        <span class="text-emerald-400 font-mono">Depósito de Sementes</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Painel Central: Simulador Visual e Interativo do Robô -->
+        <section class="lg:col-span-8 flex flex-col space-y-6">
+            
+            <!-- Simulador / Visualizador do Robô -->
+            <div class="crt-screen rounded-lg p-4 flex-grow flex flex-col min-h-[400px]">
+                <div class="scanbar"></div>
+                
+                <!-- Barra de Status de Simulação -->
+                <div class="flex justify-between items-center text-xs text-[#00ff66] font-retro-screen mb-4 border-b border-[#005511] pb-2">
+                    <span>SISTEMA: OK</span>
+                    <span>MODO: AGRI_BOT_V1.99</span>
+                    <span id="system-time">11:50:00</span>
+                </div>
+
+                <!-- Arena de Visualização do Robô -->
+                <div class="flex-grow flex flex-col md:flex-row items-center justify-around gap-4 p-4 relative z-10">
+                    
+                    <!-- Robô em Pixel Art / SVG Interativo -->
+                    <div class="w-full md:w-1/2 flex justify-center items-center">
+                        <div class="float-anim relative">
+                            <!-- SVG do Robô Retro-Sustentável -->
+                            <svg id="robot-svg" class="w-64 h-64 transition-all duration-500" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Sombras -->
+                                <ellipse cx="100" cy="180" rx="60" ry="10" fill="#050a06" />
+                                
+                                <!-- Lagartas / Rodas de Trator (Estilo Retro) -->
+                                <rect x="40" y="150" width="120" height="25" rx="5" fill="#4a3b32" stroke="#2a1e17" stroke-width="3" />
+                                <circle cx="55" cy="162.5" r="8" fill="#1a120c" />
+                                <circle cx="85" cy="162.5" r="8" fill="#1a120c" />
+                                <circle cx="115" cy="162.5" r="8" fill="#1a120c" />
+                                <circle cx="145" cy="162.5" r="8" fill="#1a120c" />
+                                <line x1="40" y1="162" x2="160" y2="162" stroke="#000" stroke-dasharray="4 4" />
+
+                                <!-- Corpo principal (Carcaça de PC antigo dos Anos 90, tom bege acinzentado) -->
+                                <rect x="50" y="70" width="100" height="80" rx="8" fill="#d8d4cd" stroke="#8b857b" stroke-width="4" />
+                                <rect x="58" y="78" width="84" height="64" rx="4" fill="#b0aaa0" />
+                                
+                                <!-- Detalhes da carcaça do PC (Botonera, Drive de disquetes) -->
+                                <rect x="65" y="90" width="40" height="4" fill="#3a3732" /> <!-- Entrada de disquete de 3.5 -->
+                                <circle cx="120" cy="92" r="3" fill="#ff3333" id="led-red" /> <!-- LED Vermelho de atividade -->
+                                <circle cx="130" cy="92" r="3" fill="#33ff33" id="led-green" class="animate-pulse" /> <!-- LED Verde -->
+                                
+                                <!-- Grelha de Ventilação -->
+                                <line x1="65" y1="110" x2="135" y2="110" stroke="#7a7368" stroke-width="2" />
+                                <line x1="65" y1="116" x2="135" y2="116" stroke="#7a7368" stroke-width="2" />
+                                <line x1="65" y1="122" x2="135" y2="122" stroke="#7a7368" stroke-width="2" />
+
+                                <!-- Pescoço (Cabo espiral de telefone) -->
+                                <rect x="92" y="55" width="16" height="15" fill="#3a3a3a" />
+                                <ellipse cx="100" cy="62" rx="10" ry="4" fill="#1a1a1a" />
+
+                                <!-- Cabeça (Monitor CRT Antigo adaptado para o Agro com chapéu do Agrinho) -->
+                                <rect x="60" y="15" width="80" height="45" rx="10" fill="#d8d4cd" stroke="#8b857b" stroke-width="3" />
+                                <!-- Ecrã do Monitor (Tubo de raios catódicos com face retro do Agrinho) -->
+                                <rect x="68" y="21" width="64" height="33" rx="4" fill="#112211" stroke="#334433" />
+                                
+                                <!-- Olhos e Boca em pixel art (Expressão feliz de robô) -->
+                                <rect x="80" y="28" width="6" height="6" fill="#00ff66" id="eye-l" />
+                                <rect x="114" y="28" width="6" height="6" fill="#00ff66" id="eye-r" />
+                                <path d="M 88 42 L 100 46 L 112 42" stroke="#00ff66" stroke-width="2" stroke-linecap="round" fill="none" id="robot-mouth" />
+
+                                <!-- Antena de Sucata com semente ou folhinha na ponta (Sustentabilidade) -->
+                                <line x1="100" y1="15" x2="100" y2="2" stroke="#7a7368" stroke-width="3" />
+                                <circle cx="100" cy="2" r="4" fill="#e76f51" />
+                                <!-- Mini Folha da sustentabilidade -->
+                                <path d="M 100 2 Q 110 -5 115 5 Q 105 5 100 2" fill="#52b788" />
+
+                                <!-- Braço Robótico (Garra coletora / Plantadora de sucata de brinquedos) -->
+                                <g id="arm">
+                                    <line x1="150" y1="100" x2="180" y2="100" stroke="#7a7368" stroke-width="4" />
+                                    <line x1="180" y1="100" x2="180" y2="120" stroke="#7a7368" stroke-width="4" />
+                                    <!-- Garra -->
+                                    <path d="M 175 120 L 180 130 L 185 120" stroke="#e76f51" stroke-width="3" fill="none" />
+                                </g>
+                                
+                                <!-- Sensor de Solo acoplado ao lado esquerdo -->
+                                <line x1="50" y1="120" x2="25" y2="120" stroke="#7a7368" stroke-width="4" />
+                                <line x1="25" y1="120" x2="25" y2="160" stroke="#7a7368" stroke-width="3" id="soil-sensor-probe" />
+                                <rect x="15" y="150" width="20" height="10" fill="#2a9d8f" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Terminal de Controle e Consola de Resposta -->
+                    <div class="w-full md:w-1/2 flex flex-col justify-between h-full bg-[#0a110a] p-4 rounded border border-[#00ff66] font-retro-screen">
+                        <div>
+                            <div class="text-[#00ff66] text-sm mb-2 uppercase tracking-wide border-b border-[#005511] pb-1">
+                                [ CONSOLA DE DIAGNÓSTICO DO AGRINHO ]
+                            </div>
+                            <div id="terminal-text" class="text-[#80ed99] text-sm h-48 overflow-y-auto space-y-2 pr-1">
+                                <p class="text-yellow-400">&gt;&gt; Sistema operativo AGRO-OS v1.99 carregado.</p>
+                                <p>&gt;&gt; Hardware: Sucata eletrónica validada com sucesso.</p>
+                                <p>&gt;&gt; Sensores de terra analógicos: ONLINE.</p>
+                                <p class="text-[#52b788]">&gt;&gt; Ajuda o Agrinho a cuidar da terra! Seleciona uma tarefa no painel inferior.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Barra de Ações Rápidas no Monitor -->
+                        <div class="mt-4 pt-2 border-t border-[#005511] text-xs text-yellow-300 flex justify-between items-center">
+                            <span>SINAL DE REDE: FORTE (9.6kbps)</span>
+                            <span class="animate-pulse">_</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Painel de Controlo / Botões de Hardware Anos 90 -->
+                <div class="mt-4 grid grid-cols-2 md:grid-cols-4 gap-3">
+                    <button onclick="runCommand('humidade')" class="bg-[#2d4a2d] hover:bg-[#3d653d] text-yellow-300 hover:text-white p-3 rounded border-2 border-[#556b2f] active:translate-y-1 transition-all flex flex-col items-center gap-1">
+                        <span class="text-xl">💧</span>
+                        <span class="font-retro-screen text-xs tracking-wider">Mão na Terra (Humidade)</span>
+                    </button>
+                    <button onclick="runCommand('plantar')" class="bg-[#2d4a2d] hover:bg-[#3d653d] text-yellow-300 hover:text-white p-3 rounded border-2 border-[#556b2f] active:translate-y-1 transition-all flex flex-col items-center gap-1">
+                        <span class="text-xl">🌱</span>
+                        <span class="font-retro-screen text-xs tracking-wider">Lançar Semente</span>
+                    </button>
+                    <button onclick="runCommand('energia')" class="bg-[#2d4a2d] hover:bg-[#3d653d] text-yellow-300 hover:text-white p-3 rounded border-2 border-[#556b2f] active:translate-y-1 transition-all flex flex-col items-center gap-1">
+                        <span class="text-xl">☀️</span>
+                        <span class="font-retro-screen text-xs tracking-wider">Painel Solar Retro</span>
+                    </button>
+                    <button onclick="runCommand('agrinho')" class="bg-[#2d4a2d] hover:bg-[#3d653d] text-yellow-300 hover:text-white p-3 rounded border-2 border-[#556b2f] active:translate-y-1 transition-all flex flex-col items-center gap-1">
+                        <span class="text-xl">🤠</span>
+                        <span class="font-retro-screen text-xs tracking-wider">Mensagem do Agrinho</span>
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- Como Funciona o Protótipo (Detalhes de Sustentabilidade + Robótica) -->
+            <div class="bg-[#2a3c24] p-6 rounded-lg border-2 border-[#52796f] shadow-md space-y-4">
+                <h3 class="text-lg font-bold text-yellow-300 uppercase tracking-wide border-b-2 border-[#52796f] pb-2 flex items-center gap-2">
+                    <span>💡</span> Explicação Técnica: Robótica + Sustentabilidade Anos 90
+                </h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                    <div class="bg-[#1e2a1a] p-3 rounded border border-[#354f52]">
+                        <h4 class="font-bold text-emerald-400 mb-1">1. O Cérebro Sustentável</h4>
+                        <p class="text-gray-300">
+                            Em vez de gastar recursos de mineração de silício para novos chips, este robô corre com um processador recondicionado de baixa energia dos anos 90, reduzindo drasticamente o lixo eletrónico.
+                        </p>
+                    </div>
+                    <div class="bg-[#1e2a1a] p-3 rounded border border-[#354f52]">
+                        <h4 class="font-bold text-emerald-400 mb-1">2. Mecânica Circular</h4>
+                        <p class="text-gray-300">
+                            A tração usa correias de cassetes de vídeo antigas para mover as lagartas plásticas, provando que a engenharia mecânica inteligente consegue dar vida nova a materiais destinados ao aterro.
+                        </p>
+                    </div>
+                    <div class="bg-[#1e2a1a] p-3 rounded border border-[#354f52]">
+                        <h4 class="font-bold text-emerald-400 mb-1">3. Agro de Baixo Impacto</h4>
+                        <p class="text-gray-300">
+                            Equipado com sensores analógicos reconstruídos de antigos leitores de CD, ele penetra o solo levemente para detetar a humidade e a fertilidade sem causar erosão.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Rodapé Retro -->
+    <footer class="border-t-4 border-[#3e2723] bg-[#1a2e19] p-4 text-center text-xs text-[#a3b18a] mt-auto">
+        <p class="font-retro-screen text-sm">PROJETO FICTÍCIO EDUCACIONAL AGRINHO & ROBÓTICA SUSTENTÁVEL • ESTÉTICA 90S</p>
+        <p class="mt-1">Desenvolvido com foco no Ensino de Tecnologia Verde e Preservação do Meio Ambiente.</p>
+    </footer>
+
+    <!-- Lógica de Simulação JavaScript -->
+    <script>
+        // Relógio do Terminal
+        function updateClock() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('pt-PT');
+            document.getElementById('system-time').innerText = timeString;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // Elementos para animações interativas no SVG do Robô
+        const robotSvg = document.getElementById('robot-svg');
+        const eyeL = document.getElementById('eye-l');
+        const eyeR = document.getElementById('eye-r');
+        const robotMouth = document.getElementById('robot-mouth');
+        const ledRed = document.getElementById('led-red');
+        const ledGreen = document.getElementById('led-green');
+        const arm = document.getElementById('arm');
+        const terminalText = document.getElementById('terminal-text');
+
+        // Função para simular o comportamento do terminal retro
+        function addTerminalLine(text, type = 'info') {
+            const p = document.createElement('p');
+            if (type === 'success') {
+                p.className = 'text-green-400';
+            } else if (type === 'warning') {
+                p.className = 'text-yellow-300';
+            } else if (type === 'error') {
+                p.className = 'text-red-400';
+            } else {
+                p.className = 'text-[#80ed99]';
+            }
+            p.innerHTML = `&gt;&gt; ${text}`;
+            terminalText.appendChild(p);
+            // Scroll automático para o fundo do terminal
+            terminalText.scrollTop = terminalText.scrollHeight;
+        }
+
+        // Executor de Comandos do Protótipo
+        function runCommand(action) {
+            // Feedback visual rápido nos LEDs do Robô
+            ledRed.setAttribute('fill', '#ff0000');
+            ledGreen.setAttribute('fill', '#00ff00');
+            
+            // Animação temporária de rotação do braço mecânico
+            arm.style.transform = "rotate(15deg)";
+            arm.style.transformOrigin = "150px 100px";
+            setTimeout(() => {
+                arm.style.transform = "rotate(0deg)";
+            }, 1000);
+
+            if (action === 'humidade') {
+                // Mudar expressão dos olhos para concentrado
+                eyeL.setAttribute('fill', '#00ffff');
+                eyeR.setAttribute('fill', '#00ffff');
+                robotMouth.setAttribute('d', 'M 88 44 L 100 44 L 112 44'); // Linha reta
+
+                addTerminalLine('A descer sensor de solo de sucata...');
+                setTimeout(() => {
+                    const humidadeGerada = Math.floor(Math.random() * 40) + 40; // 40% a 80%
+                    addTerminalLine(`Sonda analógica inserida no terreno.`, 'info');
+                    addTerminalLine(`Humidade detetada: ${humidadeGerada}% [Nível Ótimo]`, 'success');
+                    
+                    // Voltar à expressão normal
+                    setTimeout(() => {
+                        eyeL.setAttribute('fill', '#00ff66');
+                        eyeR.setAttribute('fill', '#00ff66');
+                        robotMouth.setAttribute('d', 'M 88 42 L 100 46 L 112 42');
+                    }, 2000);
+                }, 1200);
+
+            } else if (action === 'plantar') {
+                // Expressão de esforço/ação
+                eyeL.setAttribute('fill', '#ffaa00');
+                eyeR.setAttribute('fill', '#ffaa00');
+                
+                addTerminalLine('Mecanismo de cassete acionado! Alimentando semente...');
+                setTimeout(() => {
+                    addTerminalLine('Garra robótica libertou 1 semente de milho biológico.', 'success');
+                    addTerminalLine('Semente plantada com precisão de 99.8%!', 'success');
+                    
+                    // Reset da expressão
+                    setTimeout(() => {
+                        eyeL.setAttribute('fill', '#00ff66');
+                        eyeR.setAttribute('fill', '#00ff66');
+                    }, 2000);
+                }, 1500);
+
+            } else if (action === 'energia') {
+                addTerminalLine('A verificar carga do Painel Solar Retro (Modelo 1995)...');
+                setTimeout(() => {
+                    addTerminalLine('Bateria carregada a 84% com energia limpa do sol do Paraná!', 'success');
+                }, 800);
+
+            } else if (action === 'agrinho') {
+                // Expressão super feliz
+                eyeL.setAttribute('fill', '#ffffff');
+                eyeR.setAttribute('fill', '#ffffff');
+                robotMouth.setAttribute('d', 'M 88 38 Q 100 50 112 38'); // Sorriso aberto
+
+                addTerminalLine('Agrinho diz: "Preservar a nossa terra usando a nossa inteligência é a maior colheita que podemos fazer para o futuro!" 🤠🌾', 'warning');
+                
+                setTimeout(() => {
+                    eyeL.setAttribute('fill', '#00ff66');
+                    eyeR.setAttribute('fill', '#00ff66');
+                    robotMouth.setAttribute('d', 'M 88 42 L 100 46 L 112 42');
+                }, 4000);
+            }
+        }
+    </script>
+</body>
+</html>
